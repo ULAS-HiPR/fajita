@@ -33,3 +33,11 @@ preserves how it changes.
   and limit at 19.4 A minimum (D-22Nov.4), whichever of these applies here.
 
   ## 24 November 2026: outlined simple description of Fajita
+
+  
+## 22 December 2026: current system brought up to date
+
+- Updated `current-system.md` from the Notion numbers table and Ogma2's
+  decisions of 14 December: 2S power, SER0064 servos, which valves and PTs are
+  Fajita's. Removed 6S, 24 V servos, the PT5502 and the nine-valve count.
+- Deleted the unmerged `valve-table` branch; the Notion table replaces it.
