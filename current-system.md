@@ -67,10 +67,12 @@ LV-0190 (remote vent or offload after an abort); LV-0030 (igniter armed and disa
 | Milestone | Date |
 | --- | --- |
 | Requirements captured | 14 December 2026 |
-| Schematics reviewed | 28 December 2026 |
-| PCBs laid out and ordered | 11 January 2027 |
-| Boards in hand | 1 February 2027 |
-| Testing, firmware and integration | from 1 February 2027 |
+| Schematics reviewed | 5 January 2027 |
+| PCBs laid out | 19 January 2027 |
+| Design review | 2 February 2027 |
+| PCBs ordered | 15 February 2027 |
+| Boards in hand | 8 March 2027 |
+| Testing, firmware and integration | from 8 March 2027 |
 | All electronics on one table | 3 weeks before the integrated vehicle |
 
 From the [Electronics page](https://app.notion.com/p/3c8cc5f72fe28092aaf7dc3baacb4f67)'s avionics timeline.

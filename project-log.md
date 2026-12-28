@@ -41,3 +41,8 @@ preserves how it changes.
   decisions of 14 December: 2S power, SER0064 servos, which valves and PTs are
   Fajita's. Removed 6S, 24 V servos, the PT5502 and the nine-valve count.
 - Deleted the unmerged `valve-table` branch; the Notion table replaces it.
+
+## 28 December 2026: new dates
+
+- The timeline now matches the avionics page on Notion: schematics reviewed by 5 January, boards laid out by
+  19 January, design review on 2 February, order on 15 February, boards in hand around 8 March.
