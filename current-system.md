@@ -1,6 +1,6 @@
 # Fajita current system
 
-Updated 22 December 2026. Decisions live in [decisions.md](decisions.md); this file states
+Updated 30 December 2026. Decisions live in [decisions.md](decisions.md); this file states
 what is true now. Nothing is designed, built or flown yet.
 
 Owner: Serafina. Helpers: Rory, Arnav. Next milestone: schematics reviewed.
@@ -61,6 +61,7 @@ LV-0190 (remote vent or offload after an abort); LV-0030 (igniter armed and disa
 2. Sensor front ends: pressure and temperature
 3. The sequence and the links: fill, fire and abort logic with propulsion; bus 1 to Burrito; the vent path after an abort
 4. Power and harness: the 2S feed, regulation, connectors, PTFE wire near the nitrous
+5. Igniter driver: Arnav has this one, in [its own folder](hardware/fajita/subcircuits/igniter-driver/)
 
 ## Timeline
 

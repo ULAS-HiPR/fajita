@@ -33,6 +33,8 @@ Decisions about the core that bind Fajita live in [Ogma2's decisions](https://gi
 | O-4 | Whether the vent command after an abort travels on Fajita's own link or on Burrito's radio over bus 1 | Serafina with Seán |  |
 | O-5 | Integration date | James |  |
 | O-6 | The chamber, assumed for 4 January | Propulsion |  |
+| O-7 | What carries the igniter's remote arm (LV-0030): a wire from the rail cabinet or Burrito's radio | Serafina, with Jay and James | Goes with O-4. More in the [igniter driver](hardware/fajita/subcircuits/igniter-driver/README.md#still-open) |
+| O-8 | Which e-match: its all-fire current, no-fire current and resistance | James | Burrito's isn't chosen either |
 
 ## Replaced
 

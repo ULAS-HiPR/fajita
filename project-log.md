@@ -46,3 +46,11 @@ preserves how it changes.
 
 - The timeline now matches the avionics page on Notion: schematics reviewed by 5 January, boards laid out by
   19 January, design review on 2 February, order on 15 February, boards in hand around 8 March.
+
+## 30 December 2026: the igniter driver goes to Arnav
+
+- Seán gave Arnav the igniter driver, after going through Fajita's circuits with Serafina on 29 December.
+- `hardware/fajita/subcircuits/` is for the circuits only Fajita uses, one folder each. The shared ones are copied in
+  beside them. A submodule wouldn't work: KiCad writes each board's part references into the sheet file itself.
+- `igniter-driver` has what the circuit has to do, Burrito's fire channel as the starting point, what's different on
+  Fajita, the tests and the open questions. Nothing in it is decided. Added O-7 and O-8 to `decisions.md`.
