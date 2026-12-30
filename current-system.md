@@ -42,13 +42,15 @@ owner's agreement and a row in both repositories.
 | With | What | Ogma2 decision |
 | --- | --- | --- |
 | Burrito | CAN bus 1: Harwin Gecko-SL 3-way to Burrito's J501 (Fajita's end has to match), 500 kbit/s Classical CAN, two nodes, fixed termination. Carries permissions, mode, slow state and health; no sensor streams, nothing unsafe when stale. | D-18Nov.4, D-21Nov.13, D-2Nov.9 |
-| 2S actuator pack | 6.0–8.4 V through a 20 A fuse at the pack (provisional). Doesn't pass through Churro, and nothing on Churro switches it. Servos run straight off it. Fajita reports "servo supply OK" in its CAN health message. | D-14Dec.5, D-14Dec.10, D-14Dec.12, D-14Dec.13 |
-| e-regs | Each is its own board on its own CAN link to Fajita, never on bus 1. Fajita keeps the main valves and overpressure protection. | D-21Nov.10 |
+| 2S actuator pack | 6.0–8.4 V, on two inputs. **Servo power** comes through a fuse at the pack (25 A slow, proposed) and the keyed switch on the access panel; each servo then has its own protection on Fajita. **Electronics power** has its own small fuse and stays on with the key out. Neither passes through Churro, and nothing on Churro switches them. Fajita reports "servo supply OK" in its CAN health message. | D-14Dec.5, D-14Dec.10, D-14Dec.12, D-14Dec.13; D-29Dec.2 and D-30Dec.1 here |
+| e-regs | Each is its own board on its own CAN link to Fajita, never on bus 1. Fajita keeps the main valves and overpressure protection. Their power doesn't pass through Fajita; their valve servos share the switched servo wire (D-30Dec.1 here). | D-21Nov.10 |
 | USB-C | One on Fajita, used during integration with the vehicle open; no firmware over CAN, nothing flashed on the rail. | D-19Nov.9, D-21Nov.4 |
+| Access panel | The valve power switch: [what the panel has to provide](interfaces/valve-power-disconnect.md#what-the-access-panel-has-to-provide). | D-30Dec.1 here |
 | Board size | 80 mm wide, any length. | D-21Nov.6 |
 
 ## Also known
 
+- With the valve power key out, Fajita can't move the vent. Vent first, then take the key out.
 - A servo stays where it is when it loses power. What opens the nitrous vent if its board loses power is open: a spring-return actuator, a normally-open solenoid or a relief valve are the options so far.
 
 ## External rules
@@ -57,7 +59,7 @@ LV-0190 (remote vent or offload after an abort); LV-0030 (igniter armed and disa
 
 ## Parts one person can own (rough, not decided yet)
 
-1. Valve servo drivers, valve position switches and the E1 power disconnect
+1. Servo outputs (power protection and signal for each servo) and valve position switches
 2. Sensor front ends: pressure and temperature
 3. The sequence and the links: fill, fire and abort logic with propulsion; bus 1 to Burrito; the vent path after an abort
 4. Power and harness: the 2S feed, regulation, connectors, PTFE wire near the nitrous

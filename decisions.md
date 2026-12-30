@@ -1,7 +1,5 @@
 # Fajita decisions
 
-[ This file hasn't been filled in yet ]
-
 One row per decision, newest first. **Decided** rows override older text
 anywhere in this repository. **Proposed** rows wait for the owner. **Open**
 rows need an answer and someone to give it. **Replaced** rows are kept so old
@@ -17,6 +15,9 @@ Decisions about the core that bind Fajita live in [Ogma2's decisions](https://gi
 
 | ID | Date | Decision | Why | Still to check |
 | --- | --- | --- | --- | --- |
+| D-30Dec.1 | 30 Dec | **The valve servos get their own power wire from the 2S actuator battery, with one fuse and one keyed switch on the access panel. It feeds Fajita's servos and both e-regs'. The boards' electronics get separate small fused wires, so they stay on.** Details: [valve power disconnect](interfaces/valve-power-disconnect.md). | Nothing can open while people are around the feed system, even if the software misbehaves, and we can still read the pressures. EuRoC recommends it (Appendix E1), it isn't required. A switch on Fajita would leave the e-regs' valves live, and one switch for the whole battery feed would turn the boards off. A small key signal to each board would rely on a chip. Serafina proposed it; Seán approved it, 3/5. Accepted: one more wire down the downcomer, two power inputs per board, about 20 A through the panel, and no remote vent with the key out. | The fuse (25 A slow proposed, Seán); the switch and its vibration test (access panel team); O-9 |
+| D-29Dec.2 | 29 Dec | **Each servo's feed has its own protection on the board, smaller than the battery's fuse.** | 8.4 V touching a thin GND wire may not open the big fuse: through 3 m of 26 AWG only about 19 A flows (calculated), so the wire burns first. Agreed with Seán. | Which part: a slow fuse of about 5 A (Seán) or an eFuse |
+| D-29Dec.1 | 29 Dec | **The e-reg boards' power doesn't pass through Fajita.** They connect to the 2S battery's feeds themselves; D-30Dec.1 says which feeds. | It keeps the e-regs' current off Fajita's board and connector. Agreed with Seán. | Kione records it in the e-reg repository (its O-3) |
 
 ## Proposed
 
@@ -35,6 +36,7 @@ Decisions about the core that bind Fajita live in [Ogma2's decisions](https://gi
 | O-6 | The chamber, assumed for 4 January | Propulsion |  |
 | O-7 | What carries the igniter's remote arm (LV-0030): a wire from the rail cabinet or Burrito's radio | Serafina, with Jay and James | Goes with O-4. More in the [igniter driver](hardware/fajita/subcircuits/igniter-driver/README.md#still-open) |
 | O-8 | Which e-match: its all-fire current, no-fire current and resistance | James | Burrito's isn't chosen either |
+| O-9 | What moves the e-regs' two vents each? Servos would go on the switched servo wire | Kione with James | From D-30Dec.1; adds to the fuse's current |
 
 ## Replaced
 

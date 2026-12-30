@@ -54,3 +54,14 @@ preserves how it changes.
   beside them. A submodule wouldn't work: KiCad writes each board's part references into the sheet file itself.
 - `igniter-driver` has what the circuit has to do, Burrito's fire channel as the starting point, what's different on
   Fajita, the tests and the open questions. Nothing in it is decided. Added O-7 and O-8 to `decisions.md`.
+
+## 30 December 2026: the valve servos get their own power wire and a key
+
+- Serafina met Seán on 29 December: the e-regs' power doesn't pass through Fajita (D-29Dec.1), and each servo feed gets
+  its own protection (D-29Dec.2).
+- That left the valve power disconnect with no good place on Fajita. Serafina proposed one switch on the access panel, in
+  a separate servo power wire. Seán approved it on 30 December, 3/5, after asking whether the key has to break the power
+  itself. It does, or it would rely on a chip (D-30Dec.1).
+- [The page for the access panel team](interfaces/valve-power-disconnect.md) has the requirements, the fuse, two switches
+  that would do and the order of work at the pad. Seán is setting up the panel's repository and linking to it.
+- For Ogma2: D-14Dec.10 and D-14Dec.13 still describe one PROP feed with a 20 A fuse. That's Seán's to change.
