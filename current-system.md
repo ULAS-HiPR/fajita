@@ -8,6 +8,7 @@ Owner: Serafina. Helpers: Rory, Arnav. Next milestone: schematics reviewed.
 The working numbers, and who still has to answer what, are in "Fajita: the numbers we're
 working from" in the [Notion brief](https://app.notion.com/p/3e3cc5f72fe281c1959de7809c5ae47d).
 Where anything disagrees with [Ogma2's decisions](https://github.com/ULAS-HiPR/Ogma2/blob/main/decisions.md), Ogma2's decisions win.
+One exception until Ogma2 catches up: power to the valve servos follows D-30Dec.1 here, not D-14Dec.10 and D-14Dec.13.
 
 ## Purpose
 
@@ -51,7 +52,7 @@ owner's agreement and a row in both repositories.
 ## Also known
 
 - The MCU is the 100-pin STM32H563VIT6, like Burrito's (D-30Dec.2).
-- With the valve power key out, Fajita can't move the vent. Vent first, then take the key out.
+- With the valve power key out, Fajita can't move the vent. Vent first, leave the vent open, then take the key out.
 - A servo stays where it is when it loses power. What opens the nitrous vent if its board loses power is open: a spring-return actuator, a normally-open solenoid or a relief valve are the options so far.
 
 ## External rules

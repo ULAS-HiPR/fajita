@@ -9,7 +9,7 @@ frozen, a requirement changes only through a row in
 
 | ID | Requirement | Source | Mechanism | Verification | State |
 | --- | --- | --- | --- | --- | --- |
-| R-1 | Fajita has two 2S inputs: servo power, which feeds only the servos, and electronics power, which feeds everything else. They are never joined on the board | D-30Dec.1 | Two inputs, on connectors that can't be swapped | Key out: no servo has power, and the pressures and valve positions still read | Decided |
+| R-1 | Fajita has two 2S inputs: servo power, which feeds only the servos, and electronics power, which feeds everything else. They are never joined on the board | D-30Dec.1 | Two inputs, on connectors that can't be swapped | Key out: no servo moves, even with its signal running, and the pressures and valve positions still read | Decided |
 | R-2 | A short on one servo's feed is cut off on Fajita before a thin wire burns, and the other servos keep working | D-29Dec.2 | Protection on each servo feed | **Important, once, first board:** short one output; the others still move | Decided |
 | R-3 | A stuck servo (about 4.4 A at 8.4 V) doesn't trip its own protection | Needed by R-2 | The size of that protection | Stall one servo for 2 s | Proposed |
 
