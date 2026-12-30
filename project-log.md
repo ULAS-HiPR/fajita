@@ -68,3 +68,4 @@ preserves how it changes.
 - The MCU is the 100-pin STM32H563VIT6 (D-30Dec.2).
 - Later the same day: Seán agreed with the steps at the pad and thinks the e-regs' vents will be servos. That's nine
   servos, not five, so the proposed fuse goes from 25 A to 30 A.
+- Seán agreed to the 30 A fuse.

@@ -5,7 +5,7 @@ Contracts between Fajita and its neighbours. The summary is in
 
 | Contract | Covers | State |
 | --- | --- | --- |
-| [Valve power disconnect](valve-power-disconnect.md) | The access panel's switch, the servo power wire, and the separate electronics power, for Fajita and both e-regs | Decided (D-30Dec.1); fuse and switch proposed |
+| [Valve power disconnect](valve-power-disconnect.md) | The access panel's switch, the servo power wire, and the separate electronics power, for Fajita and both e-regs | Decided (D-30Dec.1); switch proposed |
 
 Ogma2 controls the core's side of every interface with Burrito or Churro:
 [Ogma2's interfaces](https://github.com/ULAS-HiPR/Ogma2/blob/main/interfaces/README.md). A real boundary change has to

@@ -12,7 +12,7 @@ The 2S actuator battery feeds the servos and the electronics on separate wires. 
 
 ```mermaid
 flowchart LR
-  B["2S actuator battery"] --> F1["30 A slow fuse (proposed)"] --> K["SWITCH on the access panel"]
+  B["2S actuator battery"] --> F1["30 A slow fuse"] --> K["SWITCH on the access panel"]
   K --> S["Servo power"]
   S --> V1["Fajita's valve servos"]
   S --> V2["e-reg 1's valve and vent servos"]
@@ -72,7 +72,7 @@ vent that springs open or shut without power ([O-2](../decisions.md#open)), thes
 | One stuck servo | 3.9 A at 7.4 V, about 4.4 A at 8.4 V | element14's page for the SER0064; the second is scaled up |
 | All nine stuck | 35 A at 7.4 V, about 40 A at 8.4 V | Calculated. Very unlikely, and short: element14's page says the servo's lock-up protection acts after 8 s |
 | A bad but believable moment | About 22 A: two stuck while the other seven move | Calculated. A moving servo is taken as half its stuck current, as in actuator-2s.py |
-| Fuse | **30 A, slow** (Littelfuse MAXI 299). Proposed, for Seán to check | See below |
+| Fuse | **30 A, slow** (Littelfuse MAXI 299). Seán agreed, 30 Dec. Buy it once O-9 is confirmed | See below |
 | Voltage left at Fajita's input | About 5.9 V in the bad moment. With all nine stuck, 5.0 V on 12 AWG wire or 5.5 V on 10 AWG. The servo needs 5.0 V, and the thin lead from the board to the servo takes some too, which isn't counted | Calculated with [actuator-2s.py](https://github.com/ULAS-HiPR/Ogma2/blob/main/docs/calculations/actuator-2s.py)'s assumptions: 2S2P battery at 7.4 V, 2.5 m to Fajita, plus up to 3 m for the panel |
 
 **Why 30 A, and not 40 A:**
@@ -117,7 +117,6 @@ inside, where pulling it breaks the circuit.
 
 | Question | Who |
 | --- | --- |
-| Check the 30 A fuse | Seán |
 | Confirm the steps at the pad | Propulsion |
 | 12 AWG or 10 AWG for the servo wire, now that it feeds nine servos | The harness owner, with Seán |
 | The length and thickness of each servo's own lead, so a stuck servo still gets 5.0 V | Whoever draws the servo outputs, with propulsion |
