@@ -66,3 +66,5 @@ preserves how it changes.
   that would do and the order of work at the pad. Seán is setting up the panel's repository and linking to it.
 - For Ogma2: D-14Dec.10 and D-14Dec.13 still describe one PROP feed with a 20 A fuse. That's Seán's to change.
 - The MCU is the 100-pin STM32H563VIT6 (D-30Dec.2).
+- Later the same day: Seán agreed with the steps at the pad and thinks the e-regs' vents will be servos. That's nine
+  servos, not five, so the proposed fuse goes from 25 A to 30 A.
