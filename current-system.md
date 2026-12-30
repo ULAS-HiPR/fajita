@@ -50,6 +50,7 @@ owner's agreement and a row in both repositories.
 
 ## Also known
 
+- The MCU is the 100-pin STM32H563VIT6, like Burrito's (D-30Dec.2).
 - With the valve power key out, Fajita can't move the vent. Vent first, then take the key out.
 - A servo stays where it is when it loses power. What opens the nitrous vent if its board loses power is open: a spring-return actuator, a normally-open solenoid or a relief valve are the options so far.
 
