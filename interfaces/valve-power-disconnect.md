@@ -33,15 +33,26 @@ The switch breaks the wire itself. No chip or software is involved. EuRoC SRD 1.
 disconnect like this (a "should", from Ogma2's
 [propulsion boundary](https://github.com/ULAS-HiPR/Ogma2/blob/main/interfaces/ogma-foinse-propulsion-boundary.md#euroc-items-on-the-propulsion-side)).
 
-## What we do with it
+## When the key is in, and when it's out
 
-| When | Step |
-| --- | --- |
-| Before filling | Tanks empty: key in and switch on. The servos get power at this moment, so keep hands clear of the valves. **Then connect the igniter, last of all**, and everyone leaves. Appendix E1 (page 76) puts valve power on just before the igniter is connected (a "should") |
-| Fill, launch or abort | The key stays in. **Fajita's vent needs it: with the switch off, only the e-regs' vents can still be opened from a distance** |
-| Before anyone approaches | From a distance: vent the tanks and check on the readings that the pressure is gone. **Leave all the vents open**, Fajita's and the e-regs' four, and check that they are. Disarm the igniter |
-| If venting fails, or the readings can't be trusted | Nobody approaches |
-| First thing at the rocket | One person goes to the panel, switches off, takes the key out and keeps it. Then everyone else comes |
+**The key is out whenever someone is working near the valves. It's in only when the valves have to move.** The one
+exception is connecting the igniter, step 4.
+
+| # | When | Key | Why |
+| --- | --- | --- | --- |
+| 1 | Building, moving, setting up on the pad | **Out** | Hands are near the valves |
+| 2 | Practice run: every tank empty, igniter not connected, nobody near | In | The valves have to move |
+| 3 | Loading the fuel by hand (propulsion to confirm it's by hand) | **Out** | People are close, and an open main valve would let fuel into the engine |
+| 4 | Connecting the igniter, the last job before everyone leaves | In, **just before** the igniter is connected | Appendix E1 (page 76) puts valve power on just before the igniter (a "should"). The servos get power at this moment, so keep hands clear of the valves |
+| 5 | Filling the nitrous, waiting, launch, flight | In | Fajita needs to move its valves |
+| 6 | Venting after an abort, from a distance | In | Fajita's vent needs it. With the key out, only the e-regs' vents can still be opened |
+| 7 | Walking up to the rocket, after an abort or after it lands | In until the first person reaches it, then **out** | From then on, nothing on the key can move while people work |
+
+**Before anyone walks up after an abort:** vent the tanks from a distance and check on the readings that the pressure is
+gone. **Leave all the vents open**, Fajita's and the e-regs' four, and check that they are. Disarm the igniter. If venting
+fails, or the readings can't be trusted, nobody approaches.
+
+**At the rocket:** one person goes to the panel, switches off, takes the key out and keeps it. Then everyone else comes.
 
 **Why the vents stay open:** the key freezes Fajita's vent where it is. The e-regs' four can still move with the key out, so
 the e-regs must hold them open while anyone is near. If they were shut, liquid nitrous left in the tank could boil and
@@ -141,6 +152,7 @@ inside, where pulling it breaks the circuit.
 | Question | Who |
 | --- | --- |
 | Confirm the steps at the pad | Propulsion |
+| After landing, how we know from a distance that the tanks are empty. The ground cable is gone by then | Propulsion, with Serafina |
 | The length and thickness of each servo's own lead, so a stuck servo still gets 5.0 V | Whoever draws the servo outputs, with propulsion |
 | The size of the small electronics fuses, once each board's current is known (Fajita's also carries the igniter) | Whoever draws the power inputs, with Seán |
 | Which switch or plug, and where it sits on the panel | The access panel team |
