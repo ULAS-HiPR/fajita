@@ -1,7 +1,8 @@
 # Valve power disconnect
 
-One switch with a removable key, on the access panel. With it off and the key out, no servo-driven propulsion valve can
-move, whatever the software does. Decided in [D-30Dec.1](../decisions.md#decided).
+One switch with a removable key, on the access panel. With it off and the key out, no main valve, fill valve or e-reg
+valve can move, whatever the software does. **The e-regs' four vents aren't on the key**, so one broken wire can't stop
+every vent. Decided in [D-30Dec.1](../decisions.md#decided).
 
 **Who needs this page:** whoever builds the EuRoC access panel, the battery harness, Fajita's power input and the
 e-regs' power inputs.
@@ -12,15 +13,21 @@ The 2S actuator battery feeds the servos and the electronics on separate wires. 
 
 ```mermaid
 flowchart LR
-  B["2S actuator battery"] --> F1["30 A slow fuse"] --> K["SWITCH on the access panel"]
+  B["2S actuator battery"] --> F1["25 A slow fuse"] --> K["SWITCH on the access panel"]
   K --> S["Servo power"]
   S --> V1["Fajita's valve servos"]
-  S --> V2["e-reg 1's valve and vent servos"]
-  S --> V3["e-reg 2's valve and vent servos"]
-  B --> F2["small fuses"] --> E["Electronics power: Fajita, e-reg 1, e-reg 2"]
+  S --> V2["e-reg 1's valve servo"]
+  S --> V3["e-reg 2's valve servo"]
+  B --> F2["small fuse"] --> E["Electronics power: Fajita"]
+  B --> F3["its own fuse"] --> E1["Electronics power: e-reg 1"] --> W1["e-reg 1's two vents"]
+  B --> F4["its own fuse"] --> E2["Electronics power: e-reg 2"] --> W2["e-reg 2's two vents"]
 ```
 
 With the key out, the boards stay on, so we can still read the pressures and where the valves are.
+
+**Why the e-regs' vents are separate:** on the servo wire, one break in the fuse, switch, plug or wire would stop every
+vent. With full tanks nobody could vent from a distance (LV-0190), and nobody may walk up either. Each e-reg runs its own
+two vents from its electronics wire instead, so no wire is added. If the servo wire breaks, both tanks can still be vented.
 
 The switch breaks the wire itself. No chip or software is involved. EuRoC SRD 1.1, Appendix E1 recommends a manual
 disconnect like this (a "should", from Ogma2's
@@ -30,14 +37,15 @@ disconnect like this (a "should", from Ogma2's
 
 | When | Step |
 | --- | --- |
-| Before filling | Tanks empty: key in, switch on, then everyone leaves. The servos get power at this moment, so keep hands clear of the valves |
-| Fill, launch or abort | The key stays in. **The vent needs it: with the switch off, nobody can open the vent from a distance** |
-| Before anyone approaches | From a distance: vent the tanks and check on the readings that the pressure is gone. **Leave the vent open** and check that it is. Disarm the igniter |
+| Before filling | Tanks empty: key in and switch on. The servos get power at this moment, so keep hands clear of the valves. **Then connect the igniter, last of all**, and everyone leaves. Appendix E1 (page 76) puts valve power on just before the igniter is connected (a "should") |
+| Fill, launch or abort | The key stays in. **Fajita's vent needs it: with the switch off, only the e-regs' vents can still be opened from a distance** |
+| Before anyone approaches | From a distance: vent the tanks and check on the readings that the pressure is gone. **Leave all the vents open**, Fajita's and the e-regs' four, and check that they are. Disarm the igniter |
 | If venting fails, or the readings can't be trusted | Nobody approaches |
 | First thing at the rocket | One person goes to the panel, switches off, takes the key out and keeps it. Then everyone else comes |
 
-**Why the vent stays open:** the key freezes it where it is. If it were shut, liquid nitrous left in the tank could boil and
-build the pressure up again, with no way to let it out from a distance.
+**Why the vents stay open:** the key freezes Fajita's vent where it is. The e-regs' four can still move with the key out, so
+the e-regs must hold them open while anyone is near. If they were shut, liquid nitrous left in the tank could boil and
+build the pressure up again.
 
 Seán agreed with these steps on 30 December. Propulsion still has to confirm them.
 
@@ -45,8 +53,11 @@ The key isn't what makes a pressurised rocket safe to approach: nobody walks up 
 venting. No pressure doesn't mean empty: there can still be liquid in the tanks, and nothing should open while people are
 around the feed system.
 
-A servo stays where it is when it loses power, so switching off doesn't close or open a servo valve. If propulsion picks a
-vent that springs open or shut without power ([O-2](../decisions.md#open)), these steps have to be checked again.
+A servo stays where it is when it loses power, so switching off doesn't close or open a servo valve.
+
+**What this doesn't solve: a dead battery.** Every servo then stays where it is, the vents included. A vent that opens by
+itself without power would cover it ([O-2](../decisions.md#open)). It's on the list for the propulsion and avionics meeting on
+5 January. If propulsion picks one, these steps have to be checked again.
 
 **This key doesn't turn the igniter off.** The igniter runs from the electronics side and has its own remote arm (see the
 [igniter driver](../hardware/fajita/subcircuits/igniter-driver/README.md)).
@@ -56,35 +67,46 @@ vent that springs open or shut without power ([O-2](../decisions.md#open)), thes
 | # | Requirement | Why |
 | --- | --- | --- |
 | 1 | One switch that breaks the servo wire's **positive** side, not GND | Appendix E1 |
-| 2 | Rated for at least 50 A continuous, at 12 V DC or more | Well above the 30 A fuse and the 40 A worst case |
+| 2 | Rated for at least 50 A continuous, at 12 V DC or more | Twice the 25 A fuse |
 | 3 | The key comes out only when the switch is off | Key in your hand = valves off |
-| 4 | Reached from the ground, with the rocket closed | It's used with people standing there |
+| 4 | Reached from outside, from the ground, with the rocket upright and no ladder | A rule: LV-0260 and LV-0270. LV-0280 also puts it on the side away from the rail |
 | 5 | Labelled "VALVE POWER", with on and off marked. Its key doesn't fit Salsa's switch | Salsa's arm key is on the same panel |
 | 6 | Vibration and airflow can't turn it off in flight | Off in flight freezes every valve where it is |
 | 7 | Its two wires run side by side, 12 AWG or thicker, away from the data, arming and USB wires | Side by side, their magnetic fields mostly cancel. This is how 20 A stays out of the other signals |
-| 8 | Its connector is keyed, shrouded and locking, takes at least 40 A, and can't mate with Salsa's key lead | Ogma2's rule for flight connectors |
+| 8 | Its connector is keyed, shrouded and locking, takes at least 30 A, and can't mate with Salsa's key lead | Ogma2's rule for flight connectors |
 
 ## The numbers
 
 | What | Value | How we know |
 | --- | --- | --- |
-| Servos on this wire | 9: three on Fajita, and three on each e-reg (its valve and two vents) | Fajita's and the e-reg valves: James. The vents: Seán thinks they'll be servos (30 Dec), not confirmed. Fill and vent on Fajita may turn out to be two valves |
+| Servos on the key's wire | 5: three on Fajita, and each e-reg's valve | James. Fill and vent on Fajita may turn out to be two valves |
+| Vents on each e-reg's electronics wire | 2 | Kione's notes. Seán thinks they'll be servos (30 Dec), not confirmed ([O-9](../decisions.md#open)) |
 | One stuck servo | 3.9 A at 7.4 V, about 4.4 A at 8.4 V | element14's page for the SER0064; the second is scaled up |
-| All nine stuck | 35 A at 7.4 V, about 40 A at 8.4 V | Calculated. Very unlikely, and short: element14's page says the servo's lock-up protection acts after 8 s |
-| A bad but believable moment | About 22 A: two stuck while the other seven move | Calculated. A moving servo is taken as half its stuck current, as in actuator-2s.py |
-| Fuse | **30 A, slow** (Littelfuse MAXI 299). Seán agreed, 30 Dec. Buy it once O-9 is confirmed | See below |
-| Voltage left at Fajita's input | About 5.9 V in the bad moment. With all nine stuck, 5.0 V on 12 AWG wire or 5.5 V on 10 AWG. The servo needs 5.0 V, and the thin lead from the board to the servo takes some too, which isn't counted | Calculated with [actuator-2s.py](https://github.com/ULAS-HiPR/Ogma2/blob/main/docs/calculations/actuator-2s.py)'s assumptions: 2S2P battery at 7.4 V, 2.5 m to Fajita, plus up to 3 m for the panel |
+| All five stuck | 20 A at 7.4 V, about 22 A at 8.4 V | Calculated. Very unlikely, and short: element14's page says the servo's lock-up protection acts after 8 s |
+| A bad but believable moment | About 15 A at 8.4 V: two stuck while the other three move | Calculated. A moving servo is taken as half its stuck current, as in actuator-2s.py |
+| Fuse on the key's wire | **25 A, slow** (Littelfuse MAXI 299) | Seán, 30 Dec. See below |
+| Each e-reg's electronics wire | About 9 A with both vents stuck, plus the board itself | Calculated. Its fuse and wire have to be sized for that |
+| Voltage left at Fajita's input | About 6.5 V in the bad moment, and 6.1 V with all five stuck, on 12 AWG wire. The servo needs 5.0 V, and the thin lead from the board to the servo takes some too, which isn't counted | Calculated with [actuator-2s.py](https://github.com/ULAS-HiPR/Ogma2/blob/main/docs/calculations/actuator-2s.py)'s assumptions: 2S2P battery at 7.4 V, 2.5 m to Fajita, plus up to 3 m for the panel |
 
-**Why 30 A, and not 40 A:**
+**Why 25 A:**
 
-* All nine stuck is 40 A, which is 133 % of a 30 A fuse. At 135 % this slow fuse holds for at least 60 s, and the servos
-  let go after about 8 s.
-* It carries the bad moment (22 A) for as long as needed: Littelfuse allows it 28 A at 65 °C.
+* All five stuck is 22 A, which is below the fuse's rating, so the fuse never opens on stuck servos.
 * A smaller fuse opens sooner on a real short.
-* The first version of this page said 25 A, for five servos. If the e-regs' vents turn out not to be servos, 25 A is
-  enough. So don't buy the fuse until [O-9](../decisions.md#open) is confirmed.
+* It was 30 A while the e-regs' vents were on this wire too.
 
-It protects the thick wire only. Each servo feed has its own smaller protection for the thin wires (D-29Dec.2).
+It protects the thick wire only, so **every branch stays 12 AWG all the way to its board**: the fuse can't protect a
+thinner wire. Each servo feed has its own smaller protection for the thin wires (D-29Dec.2). Each e-reg vent needs its own
+protection too, so a short in one vent can't take its board down.
+
+## Downsides we accept
+
+* The e-regs' four vents can still move with the key out. That's why they're left open.
+* The e-regs sit between the tanks, so after the panel two branches climb back up to them. More wire, and more to route.
+* Only the positive wires are separate. The grounds meet on each board. If the thick servo GND comes loose, the servo
+  current goes home through the thin electronics GND, and no fuse sees it. So the servo GND gets two contacts
+  ([R-1](../docs/requirements/README.md)).
+* On an e-reg, a stuck vent pulls down the same wire the board runs from. Its 3.3 V has to ride through that (shared
+  circuit 03 asks for it to work down to about 5 V).
 
 ## A switch that would do
 
@@ -109,8 +131,9 @@ inside, where pulling it breaks the circuit.
 
 | Test | When | Pass |
 | --- | --- | --- |
-| Key out, tell every valve to move | Every assembly, and at the pad before filling | Nothing moves. The boards still report pressures and valve positions |
+| Key out, tell every valve to move | Every assembly, and at the pad before filling | Only the e-regs' vents move. The boards still report pressures and valve positions |
 | Key in, move every valve | The same | All move |
+| Servo wire unplugged, tell both e-regs to vent | **Important, once** | All four vents open |
 | Shake the switch with 5 A through it (a static fire counts) | **Important, once** | The current never drops out |
 
 ## Still open
@@ -118,8 +141,10 @@ inside, where pulling it breaks the circuit.
 | Question | Who |
 | --- | --- |
 | Confirm the steps at the pad | Propulsion |
-| 12 AWG or 10 AWG for the servo wire, now that it feeds nine servos | The harness owner, with Seán |
 | The length and thickness of each servo's own lead, so a stuck servo still gets 5.0 V | Whoever draws the servo outputs, with propulsion |
 | The size of the small electronics fuses, once each board's current is known (Fajita's also carries the igniter) | Whoever draws the power inputs, with Seán |
 | Which switch or plug, and where it sits on the panel | The access panel team |
-| Confirm that servos move the e-regs' vents (Seán thinks so) | Kione, with James |
+| Confirm that servos move the e-regs' vents (Seán thinks so), and that Kione agrees to run them from the electronics wire | Kione, with James |
+| The size of each e-reg's electronics fuse and wire, and the protection for each vent | Whoever draws the e-regs' power and vents, with Seán |
+| A vent that opens by itself with no power | James and Serafina, 5 January |
+| How the 300 bar nitrogen bottle is emptied after an abort. Through the e-regs' valves it needs the key's wire, so a break there would leave the bottle full | James and Kione, 5 January |

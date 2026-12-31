@@ -69,3 +69,13 @@ preserves how it changes.
 - Later the same day: Seán agreed with the steps at the pad and thinks the e-regs' vents will be servos. That's nine
   servos, not five, so the proposed fuse goes from 25 A to 30 A.
 - Seán agreed to the 30 A fuse.
+
+## 31 December 2026: the e-regs' vents come off the key
+
+- Seán's review of the valve power page: on one wire, a single break stopped every vent. The e-regs' four vents now run
+  from each e-reg's electronics wire. The key keeps Fajita's three servos and the two e-reg valves, so its fuse is 25 A
+  again. Serafina agreed on 31 December. Kione still has to.
+- Also from his review: two contacts for the servo ground (R-1), a 10 s stall test (R-3), 12 AWG to every board, and the
+  igniter connected last, after the valves have power (Appendix E1).
+- Still open: a dead battery leaves every servo where it is (O-2). It goes to the propulsion and avionics meeting on
+  5 January.
