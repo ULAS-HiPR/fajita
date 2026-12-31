@@ -79,3 +79,4 @@ preserves how it changes.
   igniter connected last, after the valves have power (Appendix E1).
 - Still open: a dead battery leaves every servo where it is (O-2). It goes to the propulsion and avionics meeting on
   5 January.
+- Seán, later the same day: one thick wire goes up to both e-regs and splits between the tanks, instead of one each.

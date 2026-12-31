@@ -16,8 +16,9 @@ flowchart LR
   B["2S actuator battery"] --> F1["25 A slow fuse"] --> K["SWITCH on the access panel"]
   K --> S["Servo power"]
   S --> V1["Fajita's valve servos"]
-  S --> V2["e-reg 1's valve servo"]
-  S --> V3["e-reg 2's valve servo"]
+  S --> UP["one wire up, splits between the tanks"]
+  UP --> V2["e-reg 1's valve servo"]
+  UP --> V3["e-reg 2's valve servo"]
   B --> F2["small fuse"] --> E["Electronics power: Fajita"]
   B --> F3["its own fuse"] --> E1["Electronics power: e-reg 1"] --> W1["e-reg 1's two vents"]
   B --> F4["its own fuse"] --> E2["Electronics power: e-reg 2"] --> W2["e-reg 2's two vents"]
@@ -105,14 +106,16 @@ itself without power would cover it ([O-2](../decisions.md#open)). It's on the l
 * A smaller fuse opens sooner on a real short.
 * It was 30 A while the e-regs' vents were on this wire too.
 
-It protects the thick wire only, so **every branch stays 12 AWG all the way to its board**: the fuse can't protect a
-thinner wire. Each servo feed has its own smaller protection for the thin wires (D-29Dec.2). Each e-reg vent needs its own
+It protects the thick wire only, so **every part of it stays 12 AWG all the way to its board**, after the split too:
+the fuse can't protect a thinner wire. Each servo feed has its own smaller protection for the thin wires (D-29Dec.2). Each e-reg vent needs its own
 protection too, so a short in one vent can't take its board down.
 
 ## Downsides we accept
 
 * The e-regs' four vents can still move with the key out. That's why they're left open.
-* The e-regs sit between the tanks, so after the panel two branches climb back up to them. More wire, and more to route.
+* The e-regs sit between the tanks, so after the panel the servo wire has to climb back up. It's **one thick wire that
+  splits between the tanks**, not one each (Seán, 31 December). If it breaks below the split, both e-reg valves lose power.
+  Their vents don't.
 * Only the positive wires are separate. The grounds meet on each board. If the thick servo GND comes loose, the servo
   current goes home through the thin electronics GND, and no fuse sees it. So the servo GND gets two contacts
   ([R-1](../docs/requirements/README.md)).
