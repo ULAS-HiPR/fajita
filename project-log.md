@@ -62,3 +62,11 @@ preserves how it changes.
   with what we know so far. She writes the briefs, and nothing in them is decided.
 - The servo outputs got a folder in shared-circuits instead, `11-servo-out`, because the e-regs and Salsa drive servos
   too.
+
+## 1 January 2027: the igniter's four choices, as proposals
+
+- Serafina's four choices of 30 December have rows in `decisions.md` now, D-30Dec.3 to D-30Dec.6. All are proposed, and
+  the brief has the detail Seán asked for in his review.
+- Added to the brief: what counts as lit, and when Fajita gives up. Letting go of the fire button before the valves open
+  stops everything (Seán's suggestion, SE-0030).
+- The arm doesn't short the e-matches' leads while it's off, because then they couldn't be checked before people leave.

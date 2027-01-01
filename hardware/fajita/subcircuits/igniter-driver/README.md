@@ -10,14 +10,35 @@ e-match, and Fajita places it twice.
 
 ## What Serafina has chosen, 30 December
 
-Proposed. James confirms 1 and 2, and Jay and James agree 3.
+Proposed, as D-30Dec.3 to D-30Dec.6 in [decisions.md](../../../../decisions.md#proposed). James confirms 1, 2 and 4, and Jay and James
+agree 3.
 
 1. **Igniter first, valves second.** Fajita opens the main valves only once the igniter's pressure sensor shows it has
-   lit. If it never lights, no fuel flows.
+   [lit](#what-counts-as-lit). If it never lights, no fuel flows.
 2. **Each e-match has its own switches.** The backup fires only if the igniter's pressure hasn't risen in time.
-3. **The arm has its own wire from the ground**, separate from the fire command. It comes off at lift-off, which disarms
-   the igniter.
+3. **The arm has its own wire from the ground**, separate from the fire command. It runs beside the CAN wire that stays
+   on until lift-off, and it comes off with it, which disarms the igniter. It can't go in the charging umbilical: that's
+   pulled at Go, before the igniter fires.
 4. **Both e-matches must read as connected before people leave the pad**, while a bad one can still be replaced.
+
+### What counts as lit
+
+Fajita reads the igniter's pressure just before it fires. That reading has to be near zero. **Lit means the pressure then
+rises clearly above that reading.** A stuck sensor never rises, so it never counts as lit.
+
+Comparing with the reading just before also cancels most of the sensor's error. A PT5502 can be 0.8 bar off, but it
+repeats to about 0.05 bar ([its data](https://github.com/ULAS-HiPR/shared-circuits/blob/main/circuits/06-pt/options.md)).
+How big the rise has to be depends on how many bar the igniter makes where the sensor sits, which James has to tell us.
+
+### When Fajita gives up
+
+| What happens | What Fajita does |
+| --- | --- |
+| The fire button is let go before the main valves open | Stops there: no backup, no valves |
+| Neither e-match lights in time | Gives up: no valves |
+| The igniter lights after Fajita has given up | Nothing opens |
+
+The fire button has to be a dead man's switch: it only fires while someone holds it (EuRoC SE-0030).
 
 ## What it has to do
 
@@ -61,7 +82,8 @@ Read these in order:
 ## What's different on Fajita
 
 1. **The arm can't be a key.** Someone turns Burrito's by hand at the panel. This one has to work from 15 m away, so it
-   needs its own line from the ground, and the fire command can't touch that line.
+   needs its own line from the ground, and the fire command can't touch that line. So launch control needs a second
+   output, just for the arm. The key the pad crew keeps (SE-0020) comes on top of that, in series with the launch switch.
 2. **The servos share the pack.** The igniter takes its feed ahead of the valves, through its own fuse.
 3. **The backup is there in case the main doesn't light.** The igniter has a pressure sensor, so Fajita could fire the
    backup only if the pressure hasn't risen in time.
@@ -107,10 +129,13 @@ Proposed. Use a resistor in place of the e-match every time. **Never put a live 
 | Question | Who answers | Why it matters |
 | --- | --- | --- |
 | Do Jay and James agree to a separate arm wire from the ground? The other way is Burrito's radio | Serafina, with Jay and James | Without it the igniter breaks LV-0030 ([O-7](../../../../decisions.md#open)) |
-| Which e-match? We need its all-fire current, its no-fire current and its resistance | James | Sets the current limit, the continuity resistors and how long the pulse is ([O-8](../../../../decisions.md#open)) |
-| Is it two igniter cartridges with one e-match in each? | James, with Jay | Two leads and two connectors, or one |
+| Which e-match? We need its all-fire current, its no-fire current and its resistance | James | Sets the current limit, the continuity resistors and how long the pulse is. People stand there while the test current runs, and Burrito's resistors are only good for a no-fire current of 25 mA or more ([O-8](../../../../decisions.md#open)) |
+| Is it two igniter cartridges with one e-match in each? | James, with Jay | Two leads and two connectors, or one. With two, a sensor in one may not see the other light, and then the valves never open on the backup |
 | How long do we wait for the igniter's pressure before firing the backup, and before giving up? | James | The firing sequence |
-| Where is the igniter's pressure sensor, and does it show that the igniter has lit? | James | Choices 1 and 2 depend on it |
+| Where is the igniter's pressure sensor, and how many bar does the igniter make there? | James | Choices 1 and 2 depend on it. It sets the rise that counts as lit |
+| How long does the igniter burn? | James | The main valves need at least 0.5 s after it lights (0.2 s apart, 0.3 s to turn), and longer with gears. It has to still be burning then |
+| If one e-match stops reading as connected after everyone has left, do we launch on the other? | James and Serafina | The firing sequence |
+| What happens if the fire button is let go once the main valves have started to open? | James and Serafina | The firing sequence |
 | Who gives the fire command: the ground's launch control, or Fajita's own sequence once the ground allows it? | James and Serafina | EuRoC wants launch control to work from 750 m, survive one fault and have a removable interlock (SE-0010 to SE-0030) |
-| Should the arm also short the e-match's leads while it's off? EuRoC calls a large igniter safed when its leads are shunted (Table 2, page 37), but then continuity can only be read once it's armed | Arnav proposes, Serafina decides | What kind of switch the arm is |
+| Which switch does the arm wire close on the board, and who draws it? It can't also short the e-match's leads while it's off: then there would be nothing to read before people leave (choice 4) | Arnav proposes, Serafina decides | The arm is one of the three switches that stop it firing |
 | How far are the e-matches from Fajita? | James | The lead's resistance takes some of the current in T3 |
