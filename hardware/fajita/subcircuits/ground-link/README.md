@@ -7,8 +7,8 @@ Owner: not named yet. Serafina, who owns Fajita, reviews it with Seán.
 **The brief isn't written yet, and nothing here is decided.** What we know so far:
 
 - Fajita's STM32H563 has two CAN ports. One goes to Burrito (Ogma2's
-  [D-18Nov.4](https://github.com/ULAS-HiPR/Ogma2/blob/main/decisions.md)) and the two e-regs share the other (agreed on
-  31 December, still to go in the decisions). So this link needs a CAN controller chip beside the MCU.
+  [D-18Nov.4](https://github.com/ULAS-HiPR/Ogma2/blob/main/decisions.md)) and the two e-regs share the other (its
+  D-31Dec.3). So this link needs a CAN controller chip beside the MCU.
 - This folder is for that chip and what it needs. The transceiver, its protection and the connector are
   [05-can](https://github.com/ULAS-HiPR/shared-circuits/tree/main/circuits/05-can), as on the other links.
 - The igniter's arm wire comes from the ground too, but it stays separate: it's in the

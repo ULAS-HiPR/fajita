@@ -109,3 +109,11 @@ preserves how it changes.
   firm each thing is, and the open questions are grouped by who answers them.
 - New, from Serafina's goal of making a safe launch on the day as likely as possible (proposed, James to confirm): if an
   e-match drops out before the nitrous is filled, disarm and fix it; after that, launch on the other one.
+
+## 1 January 2027: both e-regs on Fajita's second CAN port
+
+- Agreed on 31 December by Seán, Serafina and Kione, and recorded in Ogma2 as D-31Dec.3: the two e-regs share one CAN
+  line instead of having a link each. Fajita needs no extra chip for them.
+- One bad cable can silence both. So an e-reg that stops hearing Fajita makes itself safe. On the pad its valve closes.
+  What its valve does in flight, and what its vents do, is James's to say.
+- Kione agreed on 1 January to run each e-reg's two vents from its electronics wire (D-30Dec.1).
