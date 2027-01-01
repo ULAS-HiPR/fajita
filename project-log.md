@@ -70,3 +70,7 @@ preserves how it changes.
 - Added to the brief: what counts as lit, and when Fajita gives up. Letting go of the fire button before the valves open
   stops everything (Seán's suggestion, SE-0030).
 - The arm doesn't short the e-matches' leads while it's off, because then they couldn't be checked before people leave.
+- The brief is laid out by reader now: schematic, firmware, ground cable and launch control, and propulsion. It says how
+  firm each thing is, and the open questions are grouped by who answers them.
+- New, from Serafina's goal of making a safe launch on the day as likely as possible (proposed, James to confirm): if an
+  e-match drops out before the nitrous is filled, disarm and fix it; after that, launch on the other one.
