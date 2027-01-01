@@ -55,6 +55,32 @@ preserves how it changes.
 - `igniter-driver` has what the circuit has to do, Burrito's fire channel as the starting point, what's different on
   Fajita, the tests and the open questions. Nothing in it is decided. Added O-7 and O-8 to `decisions.md`.
 
+## 30 December 2026: the valve servos get their own power wire and a key
+
+- Serafina met Seán on 29 December: the e-regs' power doesn't pass through Fajita (D-29Dec.1), and each servo feed gets
+  its own protection (D-29Dec.2).
+- That left the valve power disconnect with no good place on Fajita. Serafina proposed one switch on the access panel, in
+  a separate servo power wire. Seán approved it on 30 December, 3/5, after asking whether the key has to break the power
+  itself. It does, or it would rely on a chip (D-30Dec.1).
+- [The page for the access panel team](interfaces/valve-power-disconnect.md) has the requirements, the fuse, two switches
+  that would do and the order of work at the pad. Seán is setting up the panel's repository and linking to it.
+- For Ogma2: D-14Dec.10 and D-14Dec.13 still describe one PROP feed with a 20 A fuse. That's Seán's to change.
+- The MCU is the 100-pin STM32H563VIT6 (D-30Dec.2).
+- Later the same day: Seán agreed with the steps at the pad and thinks the e-regs' vents will be servos. That's nine
+  servos, not five, so the proposed fuse goes from 25 A to 30 A.
+- Seán agreed to the 30 A fuse.
+
+## 31 December 2026: the e-regs' vents come off the key
+
+- Seán's review of the valve power page: on one wire, a single break stopped every vent. The e-regs' four vents now run
+  from each e-reg's electronics wire. The key keeps Fajita's three servos and the two e-reg valves, so its fuse is 25 A
+  again. Serafina agreed on 31 December. Kione still has to.
+- Also from his review: two contacts for the servo ground (R-1), a 10 s stall test (R-3), 12 AWG to every board, and the
+  igniter connected last, after the valves have power (Appendix E1).
+- Still open: a dead battery leaves every servo where it is (O-2). It goes to the propulsion and avionics meeting on
+  5 January.
+- Seán, later the same day: one thick wire goes up to both e-regs and splits between the tanks, instead of one each.
+
 ## 31 December 2026: folders for the ground link and the flash memory
 
 - Serafina went through Fajita's circuits. Besides the igniter driver, only Fajita needs a CAN controller for the cable
@@ -62,3 +88,12 @@ preserves how it changes.
   with what we know so far. She writes the briefs, and nothing in them is decided.
 - The servo outputs got a folder in shared-circuits instead, `11-servo-out`, because the e-regs and Salsa drive servos
   too.
+
+## 1 January 2027: Seán approved the valve power page, with four additions
+
+- The sizes on the page are for the SER0064. James wants at least 5 Nm on the valves and that servo gives 2.8 to 3.5 Nm
+  when it's stuck, so it will probably be gears or a stronger servo. The page now says not to buy the switch, fuse, wire
+  or plugs yet.
+- The e-regs' valve servos need a thick GND as well as a thick +. It comes straight down from the battery.
+- Proposed, for Kione and Diana: after a restart, an e-reg never shuts a vent until Fajita tells it to.
+- New question for 5 January: how a tank is emptied from a distance if its e-reg dies.
