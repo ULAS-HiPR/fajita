@@ -80,3 +80,11 @@ preserves how it changes.
 - Still open: a dead battery leaves every servo where it is (O-2). It goes to the propulsion and avionics meeting on
   5 January.
 - Seán, later the same day: one thick wire goes up to both e-regs and splits between the tanks, instead of one each.
+
+## 31 December 2026: folders for the ground link and the flash memory
+
+- Serafina went through Fajita's circuits. Besides the igniter driver, only Fajita needs a CAN controller for the cable
+  to the ground, and flash memory to record the engine's data. Each has a folder in `hardware/fajita/subcircuits/`,
+  with what we know so far. She writes the briefs, and nothing in them is decided.
+- The servo outputs got a folder in shared-circuits instead, `11-servo-out`, because the e-regs and Salsa drive servos
+  too.
