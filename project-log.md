@@ -97,3 +97,15 @@ preserves how it changes.
 - The e-regs' valve servos need a thick GND as well as a thick +. It comes straight down from the battery.
 - Proposed, for Kione and Diana: after a restart, an e-reg never shuts a vent until Fajita tells it to.
 - New question for 5 January: how a tank is emptied from a distance if its e-reg dies.
+
+## 1 January 2027: the igniter's four choices, as proposals
+
+- Serafina's four choices of 30 December have rows in `decisions.md` now, D-30Dec.3 to D-30Dec.6. All are proposed, and
+  the brief has the detail Seán asked for in his review.
+- Added to the brief: what counts as lit, and when Fajita gives up. Letting go of the fire button before the valves open
+  stops everything (Seán's suggestion, SE-0030).
+- The arm doesn't short the e-matches' leads while it's off, because then they couldn't be checked before people leave.
+- The brief is laid out by reader now: schematic, firmware, ground cable and launch control, and propulsion. It says how
+  firm each thing is, and the open questions are grouped by who answers them.
+- New, from Serafina's goal of making a safe launch on the day as likely as possible (proposed, James to confirm): if an
+  e-match drops out before the nitrous is filled, disarm and fix it; after that, launch on the other one.
