@@ -54,3 +54,11 @@ preserves how it changes.
   beside them. A submodule wouldn't work: KiCad writes each board's part references into the sheet file itself.
 - `igniter-driver` has what the circuit has to do, Burrito's fire channel as the starting point, what's different on
   Fajita, the tests and the open questions. Nothing in it is decided. Added O-7 and O-8 to `decisions.md`.
+
+## 31 December 2026: folders for the ground link and the flash memory
+
+- Serafina went through Fajita's circuits. Besides the igniter driver, only Fajita needs a CAN controller for the cable
+  to the ground, and flash memory to record the engine's data. Each has a folder in `hardware/fajita/subcircuits/`,
+  with what we know so far. She writes the briefs, and nothing in them is decided.
+- The servo outputs got a folder in shared-circuits instead, `11-servo-out`, because the e-regs and Salsa drive servos
+  too.
