@@ -88,3 +88,12 @@ preserves how it changes.
   with what we know so far. She writes the briefs, and nothing in them is decided.
 - The servo outputs got a folder in shared-circuits instead, `11-servo-out`, because the e-regs and Salsa drive servos
   too.
+
+## 1 January 2027: Seán approved the valve power page, with four additions
+
+- The sizes on the page are for the SER0064. James wants at least 5 Nm on the valves and that servo gives 2.8 to 3.5 Nm
+  when it's stuck, so it will probably be gears or a stronger servo. The page now says not to buy the switch, fuse, wire
+  or plugs yet.
+- The e-regs' valve servos need a thick GND as well as a thick +. It comes straight down from the battery.
+- Proposed, for Kione and Diana: after a restart, an e-reg never shuts a vent until Fajita tells it to.
+- New question for 5 January: how a tank is emptied from a distance if its e-reg dies.

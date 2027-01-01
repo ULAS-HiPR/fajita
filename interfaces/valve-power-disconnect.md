@@ -24,6 +24,11 @@ flowchart LR
   B --> F4["its own fuse"] --> E2["Electronics power: e-reg 2"] --> W2["e-reg 2's two vents"]
 ```
 
+**The GND wires aren't drawn.** The key breaks only the +, so GND doesn't go through the panel. Fajita's servos have a
+thick GND from the battery. The two e-reg valves need one too: one 12 AWG wire straight down from the battery, which
+splits between the tanks like the +. Without it, their servo current would go home through the thin electronics GND, and
+no fuse would see it.
+
 With the key out, the boards stay on, so we can still read the pressures and where the valves are.
 
 **Why the e-regs' vents are separate:** on the servo wire, one break in the fuse, switch, plug or wire would stop every
@@ -59,6 +64,11 @@ fails, or the readings can't be trusted, nobody approaches.
 the e-regs must hold them open while anyone is near. If they were shut, liquid nitrous left in the tank could boil and
 build the pressure up again.
 
+**What that asks of the e-regs (proposed, for Kione and Diana):** with the key out, only the e-regs' software can move
+those four vents, and people are standing beside them. So **after a restart, an e-reg never shuts a vent until Fajita
+tells it to.** What a servo does with no signal, and whether it jumps when its power comes back, gets measured in step 7
+of the [servo bench test](https://github.com/ULAS-HiPR/shared-circuits/pull/3) (B0).
+
 Seán agreed with these steps on 30 December. Propulsion still has to confirm them.
 
 The key isn't what makes a pressurised rocket safe to approach: nobody walks up to one. It covers what's left after
@@ -76,6 +86,8 @@ itself without power would cover it ([O-2](../decisions.md#open)). It's on the l
 
 ## What the access panel has to provide
 
+**Don't buy the switch or the plugs yet.** The currents here will probably go up: see [the numbers](#the-numbers).
+
 | # | Requirement | Why |
 | --- | --- | --- |
 | 1 | One switch that breaks the servo wire's **positive** side, not GND | Appendix E1 |
@@ -88,6 +100,11 @@ itself without power would cover it ([O-2](../decisions.md#open)). It's on the l
 | 8 | Its connector is keyed, shrouded and locking, takes at least 30 A, and can't mate with Salsa's key lead | Ogma2's rule for flight connectors |
 
 ## The numbers
+
+**These are for the SER0064 servo, and that will probably change, so don't buy the switch, fuse, wire or plugs yet.**
+James wants at least 5 Nm on the valves. The SER0064 gives 2.8 to 3.5 Nm when it's stuck, so it needs gears or a stronger
+servo. Gears keep these numbers. A stronger servo means a bigger fuse, thicker wire and bigger connectors. It's on the
+list for the meeting on 5 January.
 
 | What | Value | How we know |
 | --- | --- | --- |
@@ -118,7 +135,7 @@ protection too, so a short in one vent can't take its board down.
   Their vents don't.
 * Only the positive wires are separate. The grounds meet on each board. If the thick servo GND comes loose, the servo
   current goes home through the thin electronics GND, and no fuse sees it. So the servo GND gets two contacts
-  ([R-1](../docs/requirements/README.md)).
+  ([R-1](../docs/requirements/README.md)). The same goes for the e-regs' thick GND.
 * On an e-reg, a stuck vent pulls down the same wire the board runs from. Its 3.3 V has to ride through that (shared
   circuit 03 asks for it to work down to about 5 V).
 
@@ -158,6 +175,9 @@ inside, where pulling it breaks the circuit.
 | After landing, how we know from a distance that the tanks are empty. The ground cable is gone by then | Propulsion, with Serafina |
 | The length and thickness of each servo's own lead, so a stuck servo still gets 5.0 V | Whoever draws the servo outputs, with propulsion |
 | The size of the small electronics fuses, once each board's current is known (Fajita's also carries the igniter) | Whoever draws the power inputs, with Seán |
+| Gears or a stronger servo on the valves. It decides the fuse, the wire and the connectors | James, 5 January |
+| If one e-reg dies, how its tank is emptied from a distance. The nitrous tank still has Fajita's vent. Does the fuel tank have anything except the main valve? | James, 5 January |
+| Whether an e-reg can promise never to shut a vent after a restart until Fajita tells it to | Kione and Diana |
 | Which switch or plug, and where it sits on the panel | The access panel team |
 | Confirm that servos move the e-regs' vents (Seán thinks so), and that Kione agrees to run them from the electronics wire | Kione, with James |
 | The size of each e-reg's electronics fuse and wire, and the protection for each vent | Whoever draws the e-regs' power and vents, with Seán |
