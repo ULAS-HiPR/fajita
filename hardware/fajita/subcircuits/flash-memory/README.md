@@ -44,11 +44,11 @@ It isn't needed to fly safely. If it fails, Fajita carries on and we lose the re
 | 4 | Stay unselected while the MCU starts up | Proposed | So a stray signal can't write to it |
 | 5 | Be readable afterwards over Fajita's USB-C | Proposed | Nothing has to be taken off the board |
 
-## Start from Burrito's circuit
+## Copy Burrito's circuit
 
 Burrito already has this circuit, drawn and reviewed, and it uses the same MCU. It's U3604 and the parts round it on
 [03-sensors-storage](https://github.com/ULAS-HiPR/Ogma2/blob/main/hardware/burrito/03-sensors-storage.kicad_sch).
-We can copy it almost as it is.
+Copy it, with the changes listed below the table.
 
 ```mermaid
 flowchart LR
@@ -64,24 +64,32 @@ flowchart LR
 | U3604, W25Q01JVSFIQ | The memory: 128 MB | |
 | R3609, 22 Ω | Calms ringing on the clock line, the fastest signal here | 16, clock |
 | R3605, 47 kΩ to 3.3 V | Keeps the chip unselected until the MCU is ready | 7, chip select |
-| R3606 and R3610, 47 kΩ to 3.3 V | Keep the chip out of reset | 3, reset |
+| R3606 and R3610, 47 kΩ to 3.3 V | Hold the reset line high, so the chip doesn't reset by accident | 3, reset |
 | R3607, 47 kΩ to 3.3 V | Stops this data line floating. At start-up it's the "write protect" pin | 9, data 2 |
 | R3608, 47 kΩ to 3.3 V | Stops this data line floating | 1, data 3 |
-| C3603, 4.7 µF, and C3604 to C3606, 100 nF | Steady the chip's supply | 2, supply |
+| C3603, 4.7 µF, and C3604 to C3606, 100 nF each | Keep the supply voltage steady | 2, supply |
 
 Data 0 is pin 15 and data 1 is pin 8. They go straight to the MCU. GND is pin 10.
 
-**The symbol and footprint have the wrong name.** They're called MX66L2G45GMI00, after an earlier chip that couldn't be
-bought (Ogma2's D-9Dec.2). The pins are right. Rename them in Fajita's copy.
+**Rename the symbol and the footprint in Fajita's copy.** On Burrito they're called MX66L2G45GMI00, after an earlier chip
+that couldn't be bought (Ogma2's D-9Dec.2). The pins are right.
 
-**Two places where Fajita can use fewer parts than Burrito:**
+### Proposed: copy Burrito's circuit, but leave out these three parts
 
-- **The reset line needs one pull-up resistor, not two.** A pull-up is a resistor to 3.3 V that holds a line high when
-  nothing else drives it. Burrito has two (R3606 and R3610) on the same line, doing the same job. Keep one.
-- **The supply probably needs one 100 nF capacitor, not three.** These are decoupling capacitors: they sit right beside
-  the chip's supply pin and give it quick bursts of current, so its voltage doesn't dip. This chip has one supply pin, so
-  one 100 nF beside it and the 4.7 µF nearby is the usual arrangement. Check what the chip's datasheet recommends, and
-  follow that.
+| Leave out | What it does on Burrito |
+| --- | --- |
+| R3606 or R3610, one of the two 47 kΩ resistors on the reset line | Each holds the reset line high, so the chip doesn't reset by accident. One is enough |
+| C3605 and C3606, two of the three 100 nF capacitors | Each was for another chip that has since been removed |
+
+**Why they're on Burrito:** the flash used to have its own switched supply, with two **isolator** chips (U3602 and U3603)
+between it and the MCU. The reset line needed a resistor on each side of the isolator, and each isolator had its own
+100 nF capacitor. The switch and the isolators were removed later (Ogma2's D-27Nov.2), which joined the two sides
+together. The resistors and capacitors stayed on the board. Fajita never has the isolators, so it doesn't need their parts.
+
+**Keep C3604 (100 nF) right beside the flash's supply pin, and C3603 (4.7 µF) close by.** They're decoupling capacitors:
+they give the chip quick bursts of current, so its voltage doesn't dip.
+
+Leaving all three extra parts in would do no harm, so if you're unsure, keep them and ask Seán.
 
 ## Which chip?
 
