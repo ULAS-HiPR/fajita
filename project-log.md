@@ -118,6 +118,12 @@ preserves how it changes.
   What its valve does in flight, and what its vents do, is James's to say.
 - Kione agreed on 1 January to run each e-reg's two vents from its electronics wire (D-30Dec.1).
 
+## 2 January 2027: briefs for the flash memory and the ground link
+
+- Both briefs are written, laid out like the igniter driver's. Serafina decided that the engine data has to survive a
+  power loss (D-2Jan.1). Everything else in them is proposed.
+- The ground link waits for the meeting on 5 January, because the circuit depends on the cable being CAN.
+
 ## 2 January 2027: an electronic fuse on each servo
 
 - D-29Dec.2 left the part open. Seán chose the electronic fuse over his own idea, a slow 5 A fuse: it comes back by
