@@ -2,7 +2,7 @@
 
 Connects Fajita to the ground over CAN, through a cable, while the rocket is on the rail.
 
-Owner: Rory (proposed, to confirm). Serafina, who owns Fajita, reviews it with Seán.
+Owner: Arnav or Rory (proposed, to confirm), whoever has more time. Serafina, who owns Fajita, reviews it with Seán.
 
 **Nothing here is decided yet,** and some of it waits for the propulsion and avionics meeting on Tuesday 5 January. Those
 parts are marked **[After 5 Jan]**.
@@ -22,7 +22,7 @@ the cable is CAN.**
 
 | You're working on | Read |
 | --- | --- |
-| The schematic (Rory) | [What it's for](#what-its-for) to [How we'll know it works](#how-well-know-it-works). Draw `ground-link.kicad_sch` in this folder, in KiCad 10 |
+| The schematic (Arnav or Rory) | [What it's for](#what-its-for) to [How we'll know it works](#how-well-know-it-works). Draw `ground-link.kicad_sch` in this folder, in KiCad 10 |
 | The firmware | [For the firmware](#for-the-firmware) |
 | The ground cable | [For the ground cable](#for-the-ground-cable) |
 | Propulsion (James, Jay) | [Still open](#still-open) |
@@ -218,7 +218,7 @@ Proposed. Who makes it isn't known yet. **[After 5 Jan]**
 | Can this link's connector use two contacts for each wire? | 05-can leaves contacts 4 to 6 unused | Schematic, ground cable |
 | If the ground cable breaks with the tank full, can the vent command come through Burrito's radio? | It's the backup ([O-4](../../../../decisions.md#open)) | Firmware |
 
-### For Rory to propose, and Serafina to decide
+### For the owner to propose, and Serafina to decide
 
 | Question | Why it matters |
 | --- | --- |
