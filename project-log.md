@@ -117,3 +117,9 @@ preserves how it changes.
 - One bad cable can silence both. So an e-reg that stops hearing Fajita makes itself safe. On the pad its valve closes.
   What its valve does in flight, and what its vents do, is James's to say.
 - Kione agreed on 1 January to run each e-reg's two vents from its electronics wire (D-30Dec.1).
+
+## 2 January 2027: an electronic fuse on each servo
+
+- D-29Dec.2 left the part open. Seán chose the electronic fuse over his own idea, a slow 5 A fuse: it comes back by
+  itself, and it opens before the board's supply falls. It's $4.77 a servo against $0.30.
+- The sheet is 11-servo-out in shared-circuits, for Serafina to check.
