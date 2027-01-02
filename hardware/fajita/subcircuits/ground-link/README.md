@@ -138,8 +138,11 @@ thermocouple chip can't block an abort command.
 
 ## Parts
 
-Fill this in. Check stock first, then lead time, on DigiKey.ie and Mouser.ie, and in JLC's own stock. On 1 January, Mouser
-and DigiKey listed thousands of the MCP2518FDT-H/SL, and LCSC a few hundred. The counts change, so check again.
+Fill this in.
+
+**Check stock first, on DigiKey.ie or Mouser.ie** (Seán's preference). If a part is out of stock, check its lead time. If
+that isn't short, choose another part. On 1 January, both listed
+thousands of the MCP2518FDT-H/SL. The counts change, so check again.
 
 | Ref | Part | Maker | Datasheet | Stock | Why |
 | --- | --- | --- | --- | --- | --- |

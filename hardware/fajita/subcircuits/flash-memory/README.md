@@ -4,7 +4,7 @@ Records the engine's data on Fajita: the pressures, the temperatures and what th
 
 Owner: Rory (proposed, to confirm). Serafina, who owns Fajita, reviews it with Seán.
 
-**Nothing here is decided yet.** Questions about it are welcome.
+**Only requirement 1 is decided.** Everything else is a proposal, and questions about it are welcome.
 
 ## Where to look
 
@@ -38,7 +38,7 @@ It isn't needed to fly safely. If it fails, Fajita carries on and we lose the re
 
 | # | It has to | How firm | Where that comes from |
 | --- | --- | --- | --- |
-| 1 | Keep the data when the power goes | Proposed | It's the reason to have it |
+| 1 | Keep the data when the power goes | Decided | Serafina, 2 January ([D-2Jan.1](../../../../decisions.md)). If Fajita loses power, we still find out what the engine did |
 | 2 | Store about 16 kB a second while the engine fires | Proposed | 8 sensors × 1,000 readings × 2 bytes. James hasn't confirmed the speed |
 | 3 | Never stop Fajita from working if it fails | Proposed | It only records. The valves, the igniter and aborts matter more |
 | 4 | Stay unselected while the MCU starts up | Proposed | So a stray signal can't write to it |
@@ -74,10 +74,14 @@ Data 0 is pin 15 and data 1 is pin 8. They go straight to the MCU. GND is pin 10
 **The symbol and footprint have the wrong name.** They're called MX66L2G45GMI00, after an earlier chip that couldn't be
 bought (Ogma2's D-9Dec.2). The pins are right. Rename them in Fajita's copy.
 
-**Two things to simplify, with a reason:**
+**Two places where Fajita can use fewer parts than Burrito:**
 
-- **One reset pull-up is enough.** Burrito has two on the same line.
-- **Probably fewer 100 nF capacitors.** One right beside the supply pin, plus the 4.7 µF, is the usual arrangement. Check the datasheet.
+- **The reset line needs one pull-up resistor, not two.** A pull-up is a resistor to 3.3 V that holds a line high when
+  nothing else drives it. Burrito has two (R3606 and R3610) on the same line, doing the same job. Keep one.
+- **The supply probably needs one 100 nF capacitor, not three.** These are decoupling capacitors: they sit right beside
+  the chip's supply pin and give it quick bursts of current, so its voltage doesn't dip. This chip has one supply pin, so
+  one 100 nF beside it and the 4.7 µF nearby is the usual arrangement. Check what the chip's datasheet recommends, and
+  follow that.
 
 ## Which chip?
 
@@ -112,7 +116,10 @@ Proposed. The pins are Burrito's. They become final in Fajita's pin map, which S
 
 ## Parts
 
-Fill this in. Check stock first, then lead time, on DigiKey.ie and Mouser.ie, and in JLC's own stock.
+Fill this in.
+
+**Check stock first, on DigiKey.ie or Mouser.ie** (Seán's preference). If a part is out of stock, check its lead time. If
+that isn't short, choose another part.
 
 | Ref | Part | Maker | Datasheet | Stock | Why |
 | --- | --- | --- | --- | --- | --- |
